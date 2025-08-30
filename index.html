@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Bahasa Indonesia - Kelas X & XI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white bg-opacity-20 p-2 rounded-lg">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">Belajar Bahasa Indonesia</h1>
+                        <p class="text-blue-100 text-sm">Kelas X & XI SMA</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">📚 Kurikulum Merdeka</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="container mx-auto px-6">
+            <div class="flex space-x-8">
+                <button onclick="showSection('dashboard')" class="nav-btn py-4 px-2 border-b-2 border-blue-500 text-blue-600 font-medium">
+                    🏠 Beranda
+                </button>
+                <button onclick="showSection('kelas10')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    📖 Kelas X
+                </button>
+                <button onclick="showSection('kelas11')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    📚 Kelas XI
+                </button>
+                <button onclick="showSection('latihan')" class="nav-btn py-4 px-2 border-b-2 border-transparent text-gray-500 hover:text-gray-700">
+                    ✏️ Latihan
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Selamat Datang! 👋</h2>
+                <p class="text-gray-600">Pelajari Bahasa Indonesia dengan mudah dan menyenangkan</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="bg-blue-100 p-3 rounded-lg">
+                            <span class="text-2xl">📖</span>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Kelas X</h3>
+                            <p class="text-gray-600">12 Materi Tersedia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="bg-green-100 p-3 rounded-lg">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Kelas XI</h3>
+                            <p class="text-gray-600">14 Materi Tersedia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm card-hover">
+                    <div class="flex items-center">
+                        <div class="bg-purple-100 p-3 rounded-lg">
+                            <span class="text-2xl">✏️</span>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Latihan Soal</h3>
+                            <p class="text-gray-600">50+ Soal Interaktif</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="bg-white rounded-xl shadow-sm p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">🚀 Akses Cepat</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <button onclick="showMateri('teks-laporan', 'kelas10')" class="p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors text-left">
+                        <div class="text-blue-600 font-medium">Teks Laporan</div>
+                        <div class="text-sm text-gray-600">Kelas X</div>
+                    </button>
+                    <button onclick="showMateri('teks-eksposisi', 'kelas10')" class="p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors text-left">
+                        <div class="text-green-600 font-medium">Teks Eksposisi</div>
+                        <div class="text-sm text-gray-600">Kelas X</div>
+                    </button>
+                    <button onclick="showMateri('teks-ceramah', 'kelas11')" class="p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors text-left">
+                        <div class="text-purple-600 font-medium">Teks Ceramah</div>
+                        <div class="text-sm text-gray-600">Kelas XI</div>
+                    </button>
+                    <button onclick="showMateri('novel', 'kelas11')" class="p-4 bg-orange-50 rounded-lg hover:bg-orange-100 transition-colors text-left">
+                        <div class="text-orange-600 font-medium">Novel</div>
+                        <div class="text-sm text-gray-600">Kelas XI</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kelas X Section -->
+        <div id="kelas10" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">📖 Materi Kelas X</h2>
+                <p class="text-gray-600">Semester 1 & 2 - Kurikulum Merdeka</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('teks-laporan', 'kelas10')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">📋</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Laporan Hasil Observasi</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Mempelajari struktur, ciri-ciri, dan cara membuat teks laporan hasil observasi</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('teks-eksposisi', 'kelas10')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">📝</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Eksposisi</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Memahami struktur, pola pengembangan, dan kebahasaan teks eksposisi</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('anekdot', 'kelas10')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">😄</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Anekdot</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Menganalisis struktur dan kebahasaan teks anekdot</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('hikayat', 'kelas10')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">📜</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Hikayat</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Memahami nilai-nilai dan karakteristik hikayat sebagai karya sastra lama</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('negosiasi', 'kelas10')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">🤝</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Negosiasi</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Mempelajari struktur dan strategi dalam teks negosiasi</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('biografi', 'kelas10')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">👤</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Biografi</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Menganalisis struktur dan kebahasaan teks biografi</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kelas XI Section -->
+        <div id="kelas11" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">📚 Materi Kelas XI</h2>
+                <p class="text-gray-600">Semester 1 & 2 - Kurikulum Merdeka</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('teks-prosedur', 'kelas11')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">📋</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Prosedur</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Memahami struktur dan kebahasaan teks prosedur kompleks</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('teks-eksplanasi', 'kelas11')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">🔍</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Eksplanasi</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Menganalisis struktur dan kebahasaan teks eksplanasi</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('teks-ceramah', 'kelas11')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">🎤</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Ceramah</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Memahami struktur dan kebahasaan teks ceramah</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('novel', 'kelas11')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">📖</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Novel</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Menganalisis unsur intrinsik dan ekstrinsik novel</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('resensi', 'kelas11')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">⭐</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Teks Resensi</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Mempelajari cara membuat resensi buku yang baik</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6 card-hover cursor-pointer" onclick="showMateri('drama', 'kelas11')">
+                    <div class="flex items-center mb-4">
+                        <span class="text-2xl mr-3">🎭</span>
+                        <h3 class="text-lg font-semibold text-gray-800">Drama</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4">Menganalisis unsur-unsur drama dan teknik pementasan</p>
+                    <div class="flex items-center text-blue-600 text-sm font-medium">
+                        <span>Pelajari Sekarang</span>
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latihan Section -->
+        <div id="latihan" class="section hidden">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">✏️ Latihan Soal</h2>
+                <p class="text-gray-600">Uji pemahaman dengan berbagai jenis soal interaktif</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">🎯 Kuis Pilihan Ganda</h3>
+                    <p class="text-gray-600 mb-4">Latihan soal pilihan ganda untuk semua materi kelas X dan XI</p>
+                    <button onclick="startQuiz()" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                        Mulai Kuis
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">📝 Latihan Menulis</h3>
+                    <p class="text-gray-600 mb-4">Praktik menulis berbagai jenis teks dengan panduan lengkap</p>
+                    <button onclick="showWritingPractice()" class="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition-colors font-medium">
+                        Mulai Menulis
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Materi Detail Section -->
+        <div id="materi-detail" class="section hidden">
+            <div class="mb-6">
+                <button onclick="goBack()" class="flex items-center text-blue-600 hover:text-blue-700 mb-4">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Kembali
+                </button>
+                <h2 id="materi-title" class="text-3xl font-bold text-gray-800 mb-2"></h2>
+                <p id="materi-subtitle" class="text-gray-600"></p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-8">
+                <div id="materi-content">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quiz-section" class="section hidden">
+            <div class="mb-6">
+                <button onclick="showSection('latihan')" class="flex items-center text-blue-600 hover:text-blue-700 mb-4">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    Kembali ke Latihan
+                </button>
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">🎯 Kuis Bahasa Indonesia</h2>
+                <p class="text-gray-600">Jawab pertanyaan berikut dengan benar!</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm p-8">
+                <div id="quiz-content">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">Pertanyaan <span id="current-question">1</span> dari <span id="total-questions">5</span></span>
+                            <span class="text-sm text-gray-500">Skor: <span id="score">0</span></span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div id="progress-bar" class="bg-blue-600 h-2 rounded-full" style="width: 20%"></div>
+                        </div>
+                    </div>
+
+                    <div id="question-container">
+                        <h3 id="question-text" class="text-xl font-semibold text-gray-800 mb-6"></h3>
+                        <div id="options-container" class="space-y-3">
+                            <!-- Options will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div id="quiz-result" class="hidden text-center">
+                        <div class="mb-6">
+                            <div id="result-icon" class="text-6xl mb-4"></div>
+                            <h3 id="result-title" class="text-2xl font-bold text-gray-800 mb-2"></h3>
+                            <p id="result-message" class="text-gray-600 mb-4"></p>
+                            <div class="text-3xl font-bold text-blue-600">
+                                Skor Akhir: <span id="final-score">0</span>/5
+                            </div>
+                        </div>
+                        <button onclick="startQuiz()" class="bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                            Coba Lagi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            event.target.classList.remove('border-transparent', 'text-gray-500');
+            event.target.classList.add('border-blue-500', 'text-blue-600');
+        }
+
+        // Material content data
+        const materiData = {
+            'teks-laporan': {
+                title: '📋 Teks Laporan Hasil Observasi',
+                subtitle: 'Kelas X - Semester 1',
+                content: `
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Pengertian</h3>
+                    <p class="text-gray-700 mb-6">Teks laporan hasil observasi adalah teks yang berisi penjabaran umum atau melaporkan sesuatu berupa hasil dari pengamatan (observasi). Teks ini bersifat informatif, komunikatif, dan objektif.</p>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Struktur Teks</h3>
+                    <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                        <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li><strong>Pernyataan Umum (Klasifikasi)</strong> - Pembuka atau pengantar mengenai hal yang dilaporkan</li>
+                            <li><strong>Deskripsi Bagian</strong> - Berisi uraian detail mengenai objek yang diamati</li>
+                            <li><strong>Deskripsi Manfaat</strong> - Berisi manfaat atau fungsi dari objek yang diamati</li>
+                        </ol>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Ciri-ciri Kebahasaan</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Kaidah Kebahasaan:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Menggunakan kalimat definisi</li>
+                                <li>• Menggunakan kalimat simpleks dan kompleks</li>
+                                <li>• Menggunakan kata kerja aktif</li>
+                                <li>• Menggunakan kata penghubung</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">Karakteristik:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Bersifat objektif</li>
+                                <li>• Menggunakan bahasa baku</li>
+                                <li>• Tidak mengandung prasangka</li>
+                                <li>• Disajikan secara sistematis</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Contoh Teks</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-semibold mb-2">Kucing</h4>
+                        <p class="text-gray-700 mb-3"><strong>Pernyataan Umum:</strong> Kucing adalah hewan mamalia karnivora dari keluarga Felidae. Kucing telah berbaur dengan kehidupan manusia paling tidak sejak 6.000 tahun SM.</p>
+                        <p class="text-gray-700 mb-3"><strong>Deskripsi Bagian:</strong> Kucing memiliki tubuh yang lentur, gigi yang tajam, dan cakar yang dapat ditarik masuk. Matanya dapat melihat dengan baik dalam cahaya redup. Kucing memiliki pendengaran dan penciuman yang sangat baik.</p>
+                        <p class="text-gray-700"><strong>Deskripsi Manfaat:</strong> Kucing dapat membantu manusia mengendalikan hama seperti tikus. Selain itu, kucing juga dapat menjadi hewan peliharaan yang memberikan kebahagiaan bagi pemiliknya.</p>
+                    </div>
+                `
+            },
+            'teks-eksposisi': {
+                title: '📝 Teks Eksposisi',
+                subtitle: 'Kelas X - Semester 1',
+                content: `
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Pengertian</h3>
+                    <p class="text-gray-700 mb-6">Teks eksposisi adalah teks yang berisi informasi dan pengetahuan yang dimuat secara singkat, padat, dan akurat. Tujuannya adalah untuk menjelaskan atau memaparkan informasi tertentu kepada pembaca.</p>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Struktur Teks</h3>
+                    <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                        <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li><strong>Tesis (Pernyataan Pendapat)</strong> - Berisi pendapat umum yang akan dibahas</li>
+                            <li><strong>Argumentasi</strong> - Berisi alasan-alasan yang mendukung tesis</li>
+                            <li><strong>Penegasan Ulang</strong> - Berisi penegasan kembali terhadap tesis</li>
+                        </ol>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Jenis-jenis Teks Eksposisi</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Berdasarkan Pola Pengembangan:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Eksposisi definisi</li>
+                                <li>• Eksposisi proses</li>
+                                <li>• Eksposisi ilustrasi</li>
+                                <li>• Eksposisi laporan</li>
+                                <li>• Eksposisi perbandingan</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">Ciri Kebahasaan:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Menggunakan kata kerja mental</li>
+                                <li>• Menggunakan kata penghubung</li>
+                                <li>• Menggunakan kata teknis</li>
+                                <li>• Menggunakan kalimat efektif</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Contoh Teks Eksposisi</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-semibold mb-2">Pentingnya Membaca Buku</h4>
+                        <p class="text-gray-700 mb-3"><strong>Tesis:</strong> Membaca buku merupakan kegiatan yang sangat penting bagi perkembangan intelektual seseorang.</p>
+                        <p class="text-gray-700 mb-3"><strong>Argumentasi:</strong> Pertama, membaca dapat menambah wawasan dan pengetahuan. Kedua, membaca dapat melatih kemampuan berpikir kritis. Ketiga, membaca dapat meningkatkan kemampuan berbahasa.</p>
+                        <p class="text-gray-700"><strong>Penegasan Ulang:</strong> Oleh karena itu, kegiatan membaca buku harus terus digalakkan untuk mencerdaskan bangsa.</p>
+                    </div>
+                `
+            },
+            'teks-ceramah': {
+                title: '🎤 Teks Ceramah',
+                subtitle: 'Kelas XI - Semester 1',
+                content: `
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Pengertian</h3>
+                    <p class="text-gray-700 mb-6">Teks ceramah adalah teks yang berisi pidato atau presentasi lisan yang disampaikan di depan audiens dengan tujuan memberikan informasi, nasihat, atau ajakan kepada pendengar.</p>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Struktur Teks Ceramah</h3>
+                    <div class="bg-blue-50 p-6 rounded-lg mb-6">
+                        <ol class="list-decimal list-inside space-y-2 text-gray-700">
+                            <li><strong>Pembukaan</strong> - Salam, ucapan syukur, dan pengantar topik</li>
+                            <li><strong>Isi</strong> - Penyampaian materi utama ceramah</li>
+                            <li><strong>Penutup</strong> - Kesimpulan, ajakan, dan salam penutup</li>
+                        </ol>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Jenis-jenis Ceramah</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Berdasarkan Tujuan:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Ceramah informatif</li>
+                                <li>• Ceramah persuasif</li>
+                                <li>• Ceramah rekreatif</li>
+                                <li>• Ceramah argumentatif</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">Ciri Kebahasaan:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Menggunakan kata ganti orang</li>
+                                <li>• Menggunakan kata kerja mental</li>
+                                <li>• Menggunakan kata penghubung</li>
+                                <li>• Menggunakan kalimat persuasif</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Tips Menyampaikan Ceramah</h3>
+                    <div class="bg-yellow-50 p-6 rounded-lg mb-6">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li>Persiapkan materi dengan baik</li>
+                            <li>Gunakan bahasa yang mudah dipahami</li>
+                            <li>Variasikan intonasi suara</li>
+                            <li>Gunakan gerakan tubuh yang mendukung</li>
+                            <li>Berikan contoh konkret</li>
+                            <li>Libatkan audiens dalam ceramah</li>
+                        </ul>
+                    </div>
+                `
+            },
+            'novel': {
+                title: '📖 Novel',
+                subtitle: 'Kelas XI - Semester 2',
+                content: `
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Pengertian Novel</h3>
+                    <p class="text-gray-700 mb-6">Novel adalah karya sastra berbentuk prosa yang panjang dan mengandung rangkaian cerita kehidupan seseorang dengan orang-orang di sekelilingnya dengan menonjolkan watak dan sifat setiap pelaku.</p>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Unsur Intrinsik Novel</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">Unsur Utama:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• <strong>Tema:</strong> Gagasan pokok cerita</li>
+                                <li>• <strong>Alur:</strong> Rangkaian peristiwa</li>
+                                <li>• <strong>Tokoh:</strong> Pelaku dalam cerita</li>
+                                <li>• <strong>Penokohan:</strong> Cara pengarang menggambarkan tokoh</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">Unsur Pendukung:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• <strong>Latar:</strong> Tempat, waktu, suasana</li>
+                                <li>• <strong>Sudut Pandang:</strong> Posisi pengarang</li>
+                                <li>• <strong>Gaya Bahasa:</strong> Cara penyampaian</li>
+                                <li>• <strong>Amanat:</strong> Pesan moral</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Unsur Ekstrinsik Novel</h3>
+                    <div class="bg-purple-50 p-6 rounded-lg mb-6">
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Latar Belakang Pengarang:</strong> Riwayat hidup, pendidikan, dan pengalaman pengarang</li>
+                            <li><strong>Latar Belakang Masyarakat:</strong> Kondisi sosial, budaya, dan politik saat novel ditulis</li>
+                            <li><strong>Nilai-nilai:</strong> Nilai moral, sosial, budaya, dan agama dalam novel</li>
+                        </ul>
+                    </div>
+                    
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Jenis-jenis Novel</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-red-800 mb-2">Berdasarkan Genre:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Novel romantis</li>
+                                <li>• Novel petualangan</li>
+                                <li>• Novel misteri</li>
+                                <li>• Novel sejarah</li>
+                            </ul>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-800 mb-2">Berdasarkan Isi:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Novel sosial</li>
+                                <li>• Novel psikologis</li>
+                                <li>• Novel filosofis</li>
+                                <li>• Novel religius</li>
+                            </ul>
+                        </div>
+                        <div class="bg-teal-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-teal-800 mb-2">Berdasarkan Waktu:</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Novel klasik</li>
+                                <li>• Novel modern</li>
+                                <li>• Novel kontemporer</li>
+                                <li>• Novel populer</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Show material detail
+        function showMateri(materiId, kelas) {
+            const materi = materiData[materiId];
+            if (materi) {
+                document.getElementById('materi-title').textContent = materi.title;
+                document.getElementById('materi-subtitle').textContent = materi.subtitle;
+                document.getElementById('materi-content').innerHTML = materi.content;
+                
+                // Hide all sections and show material detail
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                document.getElementById('materi-detail').classList.remove('hidden');
+                
+                // Store current section for back navigation
+                window.currentSection = kelas;
+            }
+        }
+
+        // Go back to previous section
+        function goBack() {
+            document.getElementById('materi-detail').classList.add('hidden');
+            if (window.currentSection) {
+                document.getElementById(window.currentSection).classList.remove('hidden');
+            } else {
+                document.getElementById('dashboard').classList.remove('hidden');
+            }
+        }
+
+        // Quiz functionality
+        const quizQuestions = [
+            {
+                question: "Apa yang dimaksud dengan teks laporan hasil observasi?",
+                options: [
+                    "Teks yang berisi cerita fiksi",
+                    "Teks yang berisi hasil pengamatan terhadap suatu objek",
+                    "Teks yang berisi pendapat pribadi",
+                    "Teks yang berisi dialog antar tokoh"
+                ],
+                correct: 1
+            },
+            {
+                question: "Struktur teks eksposisi terdiri dari...",
+                options: [
+                    "Orientasi, komplikasi, resolusi",
+                    "Tesis, argumentasi, penegasan ulang",
+                    "Pembukaan, isi, penutup",
+                    "Abstrak, orientasi, krisis"
+                ],
+                correct: 1
+            },
+            {
+                question: "Unsur intrinsik novel yang berkaitan dengan rangkaian peristiwa adalah...",
+                options: [
+                    "Tema",
+                    "Tokoh",
+                    "Alur",
+                    "Latar"
+                ],
+                correct: 2
+            },
+            {
+                question: "Ciri kebahasaan teks ceramah adalah...",
+                options: [
+                    "Menggunakan kata kerja pasif",
+                    "Menggunakan kata ganti orang dan kalimat persuasif",
+                    "Menggunakan bahasa kiasan",
+                    "Menggunakan dialog langsung"
+                ],
+                correct: 1
+            },
+            {
+                question: "Tujuan utama teks eksposisi adalah...",
+                options: [
+                    "Menghibur pembaca",
+                    "Menceritakan pengalaman pribadi",
+                    "Menjelaskan atau memaparkan informasi",
+                    "Mengkritik suatu fenomena"
+                ],
+                correct: 2
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById('quiz-section').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('question-container').classList.remove('hidden');
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = quizQuestions.length;
+            document.getElementById('score').textContent = score;
+            document.getElementById('question-text').textContent = question.question;
+            
+            const progressPercent = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = progressPercent + '%';
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionButton = document.createElement('button');
+                optionButton.className = 'w-full p-4 text-left bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors';
+                optionButton.textContent = option;
+                optionButton.onclick = () => selectAnswer(index, optionButton);
+                optionsContainer.appendChild(optionButton);
+            });
+        }
+
+        function selectAnswer(answerIndex, buttonElement) {
+            // Remove previous selection
+            document.querySelectorAll('#options-container button').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'border-blue-500', 'text-blue-700');
+                btn.classList.add('bg-gray-50', 'border-gray-200');
+            });
+            
+            // Highlight selected answer
+            buttonElement.classList.remove('bg-gray-50', 'border-gray-200');
+            buttonElement.classList.add('bg-blue-100', 'border-blue-500', 'text-blue-700');
+            
+            selectedAnswer = answerIndex;
+            
+            // Auto advance after 1 second
+            setTimeout(() => {
+                checkAnswer();
+            }, 1000);
+        }
+
+        function checkAnswer() {
+            const question = quizQuestions[currentQuestionIndex];
+            
+            if (selectedAnswer === question.correct) {
+                score++;
+            }
+            
+            currentQuestionIndex++;
+            selectedAnswer = null;
+            
+            if (currentQuestionIndex < quizQuestions.length) {
+                showQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('question-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+            
+            let resultIcon, resultTitle, resultMessage;
+            
+            if (score === quizQuestions.length) {
+                resultIcon = '🎉';
+                resultTitle = 'Sempurna!';
+                resultMessage = 'Luar biasa! Anda menguasai materi dengan sangat baik!';
+            } else if (score >= quizQuestions.length * 0.8) {
+                resultIcon = '👏';
+                resultTitle = 'Bagus Sekali!';
+                resultMessage = 'Pemahaman Anda terhadap materi sudah sangat baik!';
+            } else if (score >= quizQuestions.length * 0.6) {
+                resultIcon = '👍';
+                resultTitle = 'Cukup Baik!';
+                resultMessage = 'Anda perlu sedikit lagi untuk menguasai materi ini.';
+            } else {
+                resultIcon = '📚';
+                resultTitle = 'Perlu Belajar Lagi';
+                resultMessage = 'Jangan menyerah! Pelajari kembali materinya dan coba lagi.';
+            }
+            
+            document.getElementById('result-icon').textContent = resultIcon;
+            document.getElementById('result-title').textContent = resultTitle;
+            document.getElementById('result-message').textContent = resultMessage;
+        }
+
+        function showWritingPractice() {
+            alert('Fitur latihan menulis akan segera hadir! 📝\n\nAnda akan dapat berlatih menulis berbagai jenis teks dengan panduan langkah demi langkah.');
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97725a5e7450f881',t:'MTc1NjUzNjYxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,10 @@
+# Node modules (jika dikembangkan lebih lanjut)
+node_modules/
+dist/
+.cache/
+
+# MacOS files
+.DS_Store
+
+# Log files
+*.log
